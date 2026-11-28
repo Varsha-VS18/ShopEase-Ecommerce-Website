@@ -1,0 +1,54 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login | ShopEase</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <div class="logo">ShopEase</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/register/">Register</a>
+    </nav>
+</header>
+
+<section class="container">
+    <div class="product-card">
+        <h2 class="section-title">Customer Login</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <p>
+                <label>Username:</label>
+                <input type="text" name="username" required>
+            </p>
+
+            <p>
+                <label>Password:</label>
+                <input type="password" name="password" required>
+            </p>
+
+            <button type="submit" class="add-cart">Login</button>
+        </form>
+
+        <p>Don't have an account?
+            <a href="/register/">Register here</a>
+        </p>
+    </div>
+</section>
+
+</body>
+</html>

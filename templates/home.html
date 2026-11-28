@@ -1,0 +1,150 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 1 | Online Shopping</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">ShopEase</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#products">Products</a>
+            <a href="/cart/">My Cart</a>
+            <a href="#footer">Contact</a>
+
+            {% if user.is_authenticated %}
+                {% if not user.is_staff %}
+                    <a href="/dashboard/">Dashboard</a>
+                {% endif %}
+                <a href="/logout/">Logout</a>
+            {% else %}
+                <a href="/login/">Login</a>
+                <a href="/register/">Register</a>
+            {% endif %}
+        </nav>
+
+        <div class="search-box">
+            <form method="GET" action="/">
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search products..."
+                    value="{{ search_query }}"
+                >
+                <button type="submit">Search</button>
+            </form>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to ShopEase</h1>
+        <p>Discover quality products at affordable prices.</p>
+    </section>
+
+    <section class="container" id="categories">
+        <h2 class="section-title">Shop by Categories</h2>
+
+        <div class="categories">
+            {% for category in categories %}
+                <a href="?category={{ category.id }}#products"
+                   class="category-card">
+                    {{ category.name }}
+                </a>
+            {% empty %}
+                <p class="empty-message">No categories available.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="container" id="products">
+        <h2 class="section-title">Our Products</h2>
+
+        <div class="price-filter">
+            <form method="GET" action="/">
+
+                <input
+                    type="hidden"
+                    name="q"
+                    value="{{ search_query }}"
+                >
+
+                <label>Minimum Price (₹):</label>
+
+                <input
+                    type="number"
+                    name="min_price"
+                    placeholder="Min price"
+                    min="0"
+                    value="{{ min_price }}"
+                >
+
+                <label>Maximum Price (₹):</label>
+
+                <input
+                    type="number"
+                    name="max_price"
+                    placeholder="Max price"
+                    min="0"
+                    value="{{ max_price }}"
+                >
+
+                <button type="submit">Apply Filter</button>
+
+                <a href="/">Clear Filter</a>
+
+            </form>
+        </div>
+
+        <div class="products">
+            {% for product in products %}
+                <div class="product-card">
+
+                    {% if product.image %}
+                        <img
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            class="product-image"
+                        >
+                    {% else %}
+                        <div class="product-image"></div>
+                    {% endif %}
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p>{{ product.description|truncatewords:12 }}</p>
+
+                    <div class="price">
+                        ₹{{ product.price }}
+                    </div>
+
+                    <form method="POST"
+                          action="{% url 'add_to_cart' product.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="add-cart">
+                            Add to Cart
+                        </button>
+                    </form>
+
+                </div>
+            {% empty %}
+                <p class="empty-message">
+                    No products available. Please check back later.
+                </p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <footer id="footer">
+        <p>© 2026 ShopEase. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

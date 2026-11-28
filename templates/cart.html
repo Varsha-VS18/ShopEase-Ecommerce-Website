@@ -1,0 +1,122 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | ShopEase</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .quantity-input {
+            width: 80px !important;
+            height: 40px;
+            padding: 8px;
+            margin: 10px;
+            border: 2px solid #2874f0;
+            border-radius: 5px;
+            font-size: 16px;
+            background-color: white;
+            color: black;
+            display: inline-block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        .cart-form {
+            margin: 15px 0;
+        }
+
+        .cart-button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background-color: #2874f0;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .cart-button:hover {
+            background-color: #1558c0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ShopEase</div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/cart/">My Cart</a>
+        </nav>
+    </header>
+
+    <section class="container">
+        <h2 class="section-title">My Shopping Cart</h2>
+
+        {% for item in cart_items %}
+            <div class="product-card">
+
+                <h3>{{ item.product.name }}</h3>
+
+                <p>Price: ₹{{ item.product.price }}</p>
+
+                <!-- Update Quantity -->
+                <form method="POST"
+                      action="{% url 'update_cart' item.id %}"
+                      class="cart-form">
+
+                    {% csrf_token %}
+
+                    <label for="quantity-{{ item.id }}">
+                        Quantity:
+                    </label>
+
+                    <input
+                        type="number"
+                        id="quantity-{{ item.id }}"
+                        name="quantity"
+                        min="1"
+                        value="{{ item.quantity }}"
+                        class="quantity-input"
+                        required
+                    >
+
+                    <button type="submit" class="cart-button">
+                        Update Quantity
+                    </button>
+                </form>
+
+                <p>
+                    Subtotal: ₹{{ item.subtotal }}
+                </p>
+
+                <!-- Remove from Cart -->
+                <form method="POST"
+                      action="{% url 'remove_from_cart' item.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="cart-button">
+                        Remove from Cart
+                    </button>
+                </form>
+
+            </div>
+
+        {% empty %}
+            <p class="empty-message">Your cart is empty.</p>
+        {% endfor %}
+
+        <h3>Total Amount: ₹{{ total }}</h3>
+
+        <a href="/">Continue Shopping</a>
+    </section>
+
+</body>
+</html>
