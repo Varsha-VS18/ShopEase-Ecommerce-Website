@@ -6,8 +6,8 @@ ShopEase is an online shopping e-commerce website developed using Python and Dja
 ## Technologies Used
 - Python
 - Django
-- HTML5
-- CSS3
+- HTML
+- CSS
 - SQLite
 - Visual Studio Code
 
