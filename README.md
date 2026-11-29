@@ -46,7 +46,7 @@ ShopEase is an online shopping e-commerce website developed using Python and Dja
    `http://127.0.0.1:8000/`
 
 ## Developed By
-Varsha
+Varsha VS
 
 B.E. – Computer Science and Engineering
 
